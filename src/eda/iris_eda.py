@@ -13,16 +13,19 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
 
-# Set style for visualizations
-plt.style.use('seaborn-v0_8-whitegrid')
-sns.set_palette("husl")
+# Use absolute paths relative to this script
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPT_DIR.parent
+DATA_PATH = PROJECT_ROOT / "Iris.csv"
 
 # Output directory for visualizations
-OUTPUT_DIR = Path("reports/figures")
+OUTPUT_DIR = PROJECT_ROOT / "reports" / "figures"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-def load_data(file_path="Iris.csv"):
+def load_data(file_path=None):
     """Load the Iris dataset."""
+    if file_path is None:
+        file_path = str(DATA_PATH)
     df = pd.read_csv(file_path)
     print(f"Dataset Shape: {df.shape}")
     print(f"\nColumn Names: {df.columns.tolist()}")
@@ -228,7 +231,7 @@ def main():
     print("="*60)
     
     # Load data
-    df = load_data()
+    df = load_data(str(DATA_PATH))
     
     # Basic info
     basic_info(df)

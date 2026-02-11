@@ -31,12 +31,14 @@ from sklearn.naive_bayes import GaussianNB
 import warnings
 warnings.filterwarnings('ignore')
 
-# Configuration
-DATA_PATH = Path("../Iris.csv")
-MODEL_DIR = Path("models")
+# Configuration - Use absolute paths relative to this script
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPT_DIR.parent
+DATA_PATH = PROJECT_ROOT / "Iris.csv"
+MODEL_DIR = PROJECT_ROOT / "models"
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
-REPORTS_DIR = Path("reports")
+REPORTS_DIR = PROJECT_ROOT / "reports"
 REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 RANDOM_STATE = 42
@@ -99,8 +101,7 @@ def create_models():
     models = {
         'Logistic Regression': LogisticRegression(
             max_iter=1000, 
-            random_state=RANDOM_STATE,
-            multi_class='multinomial'
+            random_state=RANDOM_STATE
         ),
         'Support Vector Machine': SVC(
             kernel='rbf', 
