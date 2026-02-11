@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}About - Iris Species Predictor{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1><i class="fas fa-info-circle me-3"></i>About This Application</h1>
+    <p>Learn more about the Iris Species Predictor and the machine learning behind it.</p>
+</div>
+
+<div class="container mb-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <!-- About the Dataset -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-database me-2"></i>The Iris Dataset
+                </div>
+                <div class="card-body">
+                    <p>The Iris flower dataset is one of the most famous datasets in the field of machine learning and statistics. It was introduced by Sir Ronald Fisher in his 1936 paper <em>"The use of multiple measurements in taxonomic problems"</em>.</p>
+                    <p>The dataset contains 150 samples of iris flowers from three species:</p>
+                    <div class="row mt-3">
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="fas fa-seedling fa-2x text-danger mb-2"></i>
+                                <h6>Iris-setosa</h6>
+                                <p class="small text-muted mb-0">50 samples</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="fas fa-seedling fa-2x text-purple mb-2"></i>
+                                <h6>Iris-versicolor</h6>
+                                <p class="small text-muted mb-0">50 samples</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="fas fa-seedling fa-2x text-primary mb-2"></i>
+                                <h6>Iris-virginica</h6>
+                                <p class="small text-muted mb-0">50 samples</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Features Used -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-chart-line me-2"></i>Features Used for Prediction
+                </div>
+                <div class="card-body">
+                    <p>The model uses four measurements to classify iris species:</p>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Description</th>
+                                    <th>Range</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Sepal Length</strong></td>
+                                    <td>Length of the sepal from base to tip</td>
+                                    <td>4.3 - 7.9 cm</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sepal Width</strong></td>
+                                    <td>Width of the sepal at its widest point</td>
+                                    <td>2.0 - 4.4 cm</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Petal Length</strong></td>
+                                    <td>Length of the petal from base to tip</td>
+                                    <td>1.0 - 6.9 cm</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Petal Width</strong></td>
+                                    <td>Width of the petal at its widest point</td>
+                                    <td>0.1 - 2.5 cm</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Machine Learning Model -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-brain me-2"></i>Machine Learning Approach
+                </div>
+                <div class="card-body">
+                    <h5>Model Selection</h5>
+                    <p>Our application compares multiple classification algorithms:</p>
+                    <ul>
+                        <li>Logistic Regression</li>
+                        <li>Support Vector Machine (SVM)</li>
+                        <li>Random Forest</li>
+                        <li>Gradient Boosting</li>
+                        <li>K-Nearest Neighbors</li>
+                        <li>Decision Tree</li>
+                        <li>Naive Bayes</li>
+                    </ul>
+                    
+                    <h5 class="mt-4">Preprocessing Steps</h5>
+                    <ol>
+                        <li><strong>Data Cleaning:</strong> Handle missing values and remove duplicates</li>
+                        <li><strong>Feature Scaling:</strong> StandardScaler normalizes features to zero mean and unit variance</li>
+                        <li><strong>Train-Test Split:</strong> 80% training, 20% testing with stratification</li>
+                        <li><strong>Cross-Validation:</strong> 10-fold stratified cross-validation for robust evaluation</li>
+                    </ol>
+                    
+                    <h5 class="mt-4">Evaluation Metrics</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="mb-0">
+                                <li>Accuracy</li>
+                                <li>Precision</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="mb-0">
+                                <li>Recall</li>
+                                <li>F1-Score</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Technology Stack -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-layer-group me-2"></i>Technology Stack
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h6>Backend</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fab fa-python me-2"></i>Python 3.x</li>
+                                <li><i class="fas fa-flask me-2"></i>Flask Web Framework</li>
+                                <li><i class="fas fa-brain me-2"></i>Scikit-learn</li>
+                                <li><i class="fas fa-database me-2"></i>Pandas & NumPy</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6>Frontend</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fab fa-html5 me-2"></i>HTML5</li>
+                                <li><i class="fab fa-css3-alt me-2"></i>CSS3</li>
+                                <li><i class="fab fa-js me-2"></i>JavaScript</li>
+                                <li><i class="fab fa-bootstrap me-2"></i>Bootstrap 5</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- How to Use -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-question-circle me-2"></i>How to Use
+                </div>
+                <div class="card-body">
+                    <ol class="mb-0">
+                        <li>Enter the sepal length, sepal width, petal length, and petal width measurements in centimeters</li>
+                        <li>Click the "Predict Species" button</li>
+                        <li>View the predicted species and confidence levels</li>
+                        <li>Use the "Reset" button to clear the form and try new values</li>
+                    </ol>
+                    <div class="alert alert-info mt-3 mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Tip:</strong> The model performs best when measurements are within the typical ranges shown in the table above.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Add some animation to cards
+$(document).ready(function() {
+    $('.card').each(function(i) {
+        $(this).delay(i * 100).fadeIn(500);
+    });
+});
+</script>
+{% endblock %}

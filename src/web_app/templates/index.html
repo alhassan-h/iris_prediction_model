@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+
+{% block title %}Iris Species Predictor - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1><i class="fas fa-flower me-3"></i>Iris Species Predictor</h1>
+    <p>Enter the flower's measurements below to predict its species with our machine learning model.</p>
+</div>
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-sliders-h me-2"></i>Enter Flower Measurements
+                </div>
+                <div class="card-body">
+                    <form id="predictionForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="sepal_length" class="form-label">
+                                    Sepal Length (cm)
+                                    <i class="fas fa-info-circle ms-1" data-bs-toggle="tooltip" 
+                                       title="The length of the sepal from base to tip"></i>
+                                </label>
+                                <div class="feature-input-group">
+                                    <input type="number" class="form-control" id="sepal_length" 
+                                           name="sepal_length" step="0.1" min="4.0" max="8.0" 
+                                           placeholder="e.g., 5.1" required>
+                                    <i class="fas fa-ruler-vertical feature-icon"></i>
+                                </div>
+                                <div class="form-text">Range: 4.0 - 8.0 cm</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="sepal_width" class="form-label">
+                                    Sepal Width (cm)
+                                    <i class="fas fa-info-circle ms-1" data-bs-toggle="tooltip" 
+                                       title="The width of the sepal at its widest point"></i>
+                                </label>
+                                <div class="feature-input-group">
+                                    <input type="number" class="form-control" id="sepal_width" 
+                                           name="sepal_width" step="0.1" min="2.0" max="4.5" 
+                                           placeholder="e.g., 3.5" required>
+                                    <i class="fas fa-ruler-horizontal feature-icon"></i>
+                                </div>
+                                <div class="form-text">Range: 2.0 - 4.5 cm</div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="petal_length" class="form-label">
+                                    Petal Length (cm)
+                                    <i class="fas fa-info-circle ms-1" data-bs-toggle="tooltip" 
+                                       title="The length of the petal from base to tip"></i>
+                                </label>
+                                <div class="feature-input-group">
+                                    <input type="number" class="form-control" id="petal_length" 
+                                           name="petal_length" step="0.1" min="1.0" max="7.0" 
+                                           placeholder="e.g., 1.4" required>
+                                    <i class="fas fa-ruler-vertical feature-icon"></i>
+                                </div>
+                                <div class="form-text">Range: 1.0 - 7.0 cm</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="petal_width" class="form-label">
+                                    Petal Width (cm)
+                                    <i class="fas fa-info-circle ms-1" data-bs-toggle="tooltip" 
+                                       title="The width of the petal at its widest point"></i>
+                                </label>
+                                <div class="feature-input-group">
+                                    <input type="number" class="form-control" id="petal_width" 
+                                           name="petal_width" step="0.1" min="0.1" max="2.5" 
+                                           placeholder="e.g., 0.2" required>
+                                    <i class="fas fa-ruler-horizontal feature-icon"></i>
+                                </div>
+                                <div class="form-text">Range: 0.1 - 2.5 cm</div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex gap-3 justify-content-center mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search me-2"></i>Predict Species
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="fas fa-redo me-2"></i>Reset
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Loading Spinner -->
+                    <div class="loading-spinner" id="loadingSpinner">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Analyzing your input...</p>
+                    </div>
+                    
+                    <!-- Error Message -->
+                    <div class="error-message" id="errorMessage"></div>
+                </div>
+            </div>
+            
+            <!-- Result Card -->
+            <div class="card result-card" id="resultCard">
+                <div class="card-header">
+                    <i class="fas fa-check-circle me-2"></i>Prediction Result
+                </div>
+                <div class="card-body">
+                    <div class="prediction-result">
+                        <p class="text-muted mb-2">The predicted species is:</p>
+                        <h2 class="species-name" id="predictedSpecies"></h2>
+                        <p class="species-description" id="speciesDescription"></p>
+                        
+                        <hr class="my-4">
+                        
+                        <h5 class="mb-3">Confidence Levels</h5>
+                        <div id="probabilityBars"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Card -->
+            <div class="card info-card mt-4">
+                <div class="card-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>About the Iris Dataset</h5>
+                    <p class="mb-2">The Iris dataset contains measurements for 150 samples of iris flowers from three species:</p>
+                    <ul class="mb-0">
+                        <li><strong>Setosa:</strong> Smaller flowers with shorter petals</li>
+                        <li><strong>Versicolor:</strong> Medium-sized flowers</li>
+                        <li><strong>Virginica:</strong> Larger flowers with longer petals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function() {
+    // Initialize tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+    });
+    
+    // Species descriptions
+    var speciesDescriptions = {
+        'Iris-setosa': 'A small species with distinctive narrow petals. Often found in cooler climates.',
+        'Iris-versicolor': 'A medium-sized species commonly found in meadows and wet areas.',
+        'Iris-virginica': 'The largest species in this dataset, found primarily in the southeastern US.'
+    };
+    
+    // Species images (using placeholder colors/icons)
+    var speciesColors = {
+        'Iris-setosa': '#e74c3c',
+        'Iris-versicolor': '#9b59b6',
+        'Iris-virginica': '#3498db'
+    };
+    
+    // Form submission
+    $('#predictionForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        var formData = {
+            sepal_length: $('#sepal_length').val(),
+            sepal_width: $('#sepal_width').val(),
+            petal_length: $('#petal_length').val(),
+            petal_width: $('#petal_width').val()
+        };
+        
+        // Hide previous results and errors
+        $('#resultCard').hide();
+        $('#errorMessage').hide();
+        
+        // Show loading spinner
+        $('#loadingSpinner').show();
+        
+        // Send prediction request
+        $.ajax({
+            url: '/predict',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(formData),
+            success: function(response) {
+                $('#loadingSpinner').hide();
+                
+                if (response.success) {
+                    // Display prediction
+                    $('#predictedSpecies').text(response.prediction);
+                    $('#speciesDescription').text(speciesDescriptions[response.prediction] || '');
+                    
+                    // Display probability bars
+                    var probabilityHtml = '';
+                    $.each(response.probabilities, function(species, probability) {
+                        var percentage = (probability * 100).toFixed(1);
+                        var isPredicted = species === response.prediction;
+                        probabilityHtml += `
+                            <div class="mb-3">
+                                <div class="probability-label">
+                                    <span>${species.replace('Iris-', '')}</span>
+                                    <span>${percentage}%</span>
+                                </div>
+                                <div class="probability-bar">
+                                    <div class="probability-fill" style="width: ${percentage}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    $('#probabilityBars').html(probabilityHtml);
+                    
+                    // Show result card with animation
+                    $('#resultCard').fadeIn();
+                    
+                    // Scroll to result
+                    $('html, body').animate({
+                        scrollTop: $('#resultCard').offset().top - 100
+                    }, 500);
+                } else {
+                    // Show error
+                    $('#errorMessage').text(response.error).show();
+                }
+            },
+            error: function(xhr, status, error) {
+                $('#loadingSpinner').hide();
+                $('#errorMessage').text('An error occurred. Please try again.').show();
+                console.error('Error:', error);
+            }
+        });
+    });
+    
+    // Input validation feedback
+    $('input[type="number"]').on('input', function() {
+        var value = parseFloat($(this).val());
+        var min = parseFloat($(this).attr('min'));
+        var max = parseFloat($(this).attr('max'));
+        
+        if (value < min || value > max) {
+            $(this).addClass('is-invalid');
+        } else {
+            $(this).removeClass('is-invalid');
+        }
+    });
+});
+</script>
+{% endblock %}
