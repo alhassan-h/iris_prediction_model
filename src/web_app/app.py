@@ -21,7 +21,7 @@ app.config['SECRET_KEY'] = 'iris_prediction_secret_key'
 
 # Paths
 BASE_DIR = Path(__file__).resolve().parent.parent
-MODEL_DIR = BASE_DIR / "training" / "models"
+MODEL_DIR = BASE_DIR / "models"
 MODEL_PATH = MODEL_DIR / "iris_classifier.pkl"
 
 # Load the trained model
